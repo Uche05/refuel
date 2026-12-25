@@ -1,0 +1,10 @@
+{
+  "description": "A workout-driven nutrition and recovery companion for Hevy users, tracking daily macros, hydration, creatine, and personalized pre- and post-workout fueling.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
