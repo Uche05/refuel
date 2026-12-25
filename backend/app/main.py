@@ -42,11 +42,26 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_url, "http://localhost:8443", "http://localhost:5173"],
+    allow_origins=[
+        settings.frontend_url.rstrip("/"),
+        "https://refuelfront.vercel.app",
+        "http://localhost:8443",
+        "http://localhost:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.get("/")
+async def root() -> dict:
+    return {
+        "service": "Refuel for Hevy API",
+        "status": "ok",
+        "health": "/health",
+        "docs": "/docs",
+    }
 
 
 @app.get("/health")
