@@ -65,11 +65,43 @@ function ensureCurrentDay(): void {
   }
 }
 
+const SESSION_TOKEN_KEY = 'refuel_session_token'
+
+function captureSessionTokenFromUrl(): void {
+  if (typeof window === 'undefined') return
+  const params = new URLSearchParams(window.location.search)
+  const token = params.get('session')
+  if (token) {
+    try {
+      window.localStorage.setItem(SESSION_TOKEN_KEY, token)
+    } catch {
+      // Ignore storage restrictions
+    }
+    params.delete('session')
+    const cleanQuery = params.toString()
+    const cleanUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}${window.location.hash}`
+    window.history.replaceState({}, '', cleanUrl)
+  }
+}
+
+captureSessionTokenFromUrl()
+
+function getSessionToken(): string | null {
+  if (typeof window === 'undefined') return null
+  try {
+    return window.localStorage.getItem(SESSION_TOKEN_KEY)
+  } catch {
+    return null
+  }
+}
+
 async function httpRequest<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = getSessionToken()
   const response = await fetch(`${API_BASE_URL}${path}`, {
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(init?.headers ?? {}),
     },
     ...init,

@@ -40,6 +40,30 @@ class HevyOAuthClient:
             resp.raise_for_status()
             return resp.json()
 
+    async def fetch_profile(self, access_token: str) -> dict:
+        """Fetch authenticated athlete profile from Hevy (scope: read-profile)."""
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            for path in ("/user/info", "/profile", "/users/me"):
+                resp = await client.get(
+                    f"{self.settings.hevy_api_base_url}{path}",
+                    headers={"Authorization": f"Bearer {access_token}"},
+                )
+                if resp.status_code == 200:
+                    return resp.json()
+            return {}
+
+    async def fetch_routines(self, access_token: str, page_size: int = 10) -> dict:
+        """Fetch routines from Hevy (scope: read-routine)."""
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            resp = await client.get(
+                f"{self.settings.hevy_api_base_url}/routines",
+                params={"page": 1, "pageSize": page_size},
+                headers={"Authorization": f"Bearer {access_token}"},
+            )
+            if resp.status_code != 200:
+                return {"routines": []}
+            return resp.json()
+
     async def fetch_recent_workouts(
         self, access_token: str, page_size: int = 10
     ) -> dict:
@@ -54,9 +78,11 @@ class HevyOAuthClient:
 
     async def fetch_body_measurements(self, access_token: str) -> dict:
         async with httpx.AsyncClient(timeout=15.0) as client:
-            resp = await client.get(
-                f"{self.settings.hevy_api_base_url}/body-measurements",
-                headers={"Authorization": f"Bearer {access_token}"},
-            )
-            resp.raise_for_status()
-            return resp.json()
+            for path in ("/body-measurements", "/body_measurements"):
+                resp = await client.get(
+                    f"{self.settings.hevy_api_base_url}{path}",
+                    headers={"Authorization": f"Bearer {access_token}"},
+                )
+                if resp.status_code == 200:
+                    return resp.json()
+            return {}

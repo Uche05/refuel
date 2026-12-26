@@ -109,6 +109,9 @@ function RefuelShell() {
   })
 
   const header = VIEW_HEADERS[activeView]
+  const firstName = (state.hevy.athleteName || 'Athlete').split(' ')[0]
+  const headerTitle =
+    activeView === 'dashboard' ? `Good to see you, ${firstName}.` : header.title
   const nextSession = state.hevy.nextSession
 
   return (
@@ -136,7 +139,7 @@ function RefuelShell() {
                 {header.eyebrow}
               </div>
               <h1 className="text-2xl leading-[1.1] font-extrabold tracking-[-.04em] sm:text-[43px] sm:leading-[1.06] sm:tracking-[-.055em]">
-                {header.title}
+                {headerTitle}
               </h1>
               <p className="mt-1 hidden text-sm text-muted sm:mt-2 sm:block sm:text-base">
                 {header.subtitle}
