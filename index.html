@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refuel. for Hevy — Fuel Your Actual Lifts</title>
+  <meta name="description" content="A read-only companion for Hevy that turns your real workouts, routines, and body measurements into dynamic calorie, macro, creatine, and recovery guidance. Available on Web and Google Play." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0B0D',
+            surface: '#141417',
+            surfaceHover: '#1A1A1F',
+            nested: '#0E0E11',
+            borderSubtle: '#26262B',
+            limeAccent: '#D1F956',
+            oliveActive: '#1F2414',
+            slateBg: '#14233C',
+            slateBorder: '#1E3A64',
+            slateText: '#89B4FA',
+            muted: '#8E8E93',
+            mutedLight: '#B3B3B8',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0B0D;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* Subtle ambient glow matching lime & slate palette */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(209, 249, 86, 0.08), transparent 40%),
+        radial-gradient(circle at 82% 35%, rgba(20, 35, 60, 0.45), transparent 45%);
+    }
+
+    /* Subtle pulse for live badge dot */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.2); }
+    }
+    .pulse-dot {
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-limeAccent/25 selection:text-white">
+
+  <!-- 1. Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-borderSubtle bg-obsidian/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Brand Logo + Wordmark (Matches App Screenshot) -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-limeAccent shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <!-- Crisp dark outline lightning bolt -->
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#0B0B0D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2L4.5 13H11L10 22L19.5 10.5H13L13 2Z" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base font-extrabold tracking-tight text-white">
+            Refuel<span class="text-limeAccent">.</span>
+          </span>
+          <span class="block text-[11px] font-medium text-muted">for Hevy</span>
+        </div>
+      </a>
+
+      <!-- Anchor Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-muted">
+        <a href="#features" class="rounded-lg px-3.5 py-2 transition hover:bg-surface hover:text-white">Features</a>
+        <a href="#how-it-works" class="rounded-lg px-3.5 py-2 transition hover:bg-surface hover:text-white">How it Works</a>
+        <a href="#insights" class="rounded-lg px-3.5 py-2 transition hover:bg-surface hover:text-white">Insights</a>
+        <a href="#download" class="rounded-lg px-3.5 py-2 transition hover:bg-surface hover:text-white">Download</a>
+      </nav>
+
+      <!-- Primary CTA -->
+      <a
+        href="https://refuelfront.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl bg-limeAccent px-4 py-2 text-xs sm:text-sm font-bold text-obsidian transition hover:brightness-105 active:scale-[0.98]"
+      >
+        Open Web App
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. Hero Section -->
+    <section class="hero-glow relative overflow-hidden border-b border-borderSubtle">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:gap-10">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6">
+          <!-- Eyebrow (Matches screenshot '— SMART ONBOARDING') -->
+          <div class="mb-5 flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] text-limeAccent">
+            <span class="inline-block h-[2px] w-5 bg-limeAccent"></span>
+            Available on Web &amp; Google Play
+          </div>
+
+          <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
+            Stop guessing your macros.
+            <span class="block text-limeAccent mt-1">Fuel your actual lifts.</span>
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-mutedLight sm:text-lg">
+            Refuel for Hevy is a read-only companion that turns your real Hevy workouts, routines, and body measurements into dynamic calorie, macro, creatine, and recovery guidance.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a
+              href="https://refuelfront.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-limeAccent px-6 py-3.5 text-sm font-bold text-obsidian transition hover:brightness-105 active:scale-[0.98]"
+            >
+              Launch Web App
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <a
+              href="https://play.google.com/store"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-borderSubtle bg-surface px-6 py-3.5 text-sm font-semibold text-white transition hover:border-limeAccent/40 hover:bg-surfaceHover active:scale-[0.98]"
+            >
+              <svg class="h-4 w-4 shrink-0 text-limeAccent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1zm12.4 13.2l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2L16.1 15.5l-.1.1zm.1-.1l-3.2-3.2-9.3 9.3c.3.4.9.4 1.6 0l10.9-6.1zm0-6.2L5.2 3.2c-.7-.4-1.3-.3-1.6 0l9.3 9.3 3.2-3.2z"/>
+              </svg>
+              Get it on Google Play
+            </a>
+          </div>
+
+          <!-- Trust Strip -->
+          <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted">
+            <span class="flex items-center gap-2">
+              <span class="pulse-dot h-2 w-2 rounded-full bg-limeAccent"></span>
+              Read-only Hevy OAuth
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-slateText"></span>
+              14–28 Day Honesty Window
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-mutedLight"></span>
+              Android &amp; Web
+            </span>
+          </div>
+        </div>
+
+        <!-- Right App Preview Card (Styled Identically to Screenshot) -->
+        <div class="lg:col-span-6">
+          <div class="mx-auto max-w-lg rounded-3xl border border-borderSubtle bg-surface p-5 shadow-2xl shadow-black/60 sm:p-6">
+            <!-- Synced from Hevy Banner (Matches screenshot exactly) -->
+            <div class="flex items-center gap-2.5 rounded-xl border border-slateBorder bg-slateBg px-4 py-3 text-xs font-semibold text-slateText sm:text-sm">
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+              </svg>
+              <span>Synced from Hevy: 69.0 kg · Typical training window: 18:00</span>
+            </div>
+
+            <!-- Nested Metric Fields Grid -->
+            <div class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-xs font-semibold text-white">Daily Calorie Target</p>
+                <div class="flex items-center justify-between rounded-xl border border-borderSubtle bg-nested px-4 py-3">
+                  <span class="text-base font-bold text-white">2,840 kcal</span>
+                  <span class="rounded-md bg-oliveActive px-2 py-0.5 text-[11px] font-bold text-limeAccent">Heavy Day</span>
+                </div>
+              </div>
+              <div>
+                <p class="mb-1.5 text-xs font-semibold text-white">Target Protein</p>
+                <div class="flex items-center justify-between rounded-xl border border-borderSubtle bg-nested px-4 py-3">
+                  <span class="text-base font-bold text-white">165 g</span>
+                  <span class="text-xs font-medium text-muted">2.4g / kg</span>
+                </div>
+              </div>
+              <div>
+                <p class="mb-1.5 text-xs font-semibold text-white">Dynamic Carbs</p>
+                <div class="flex items-center justify-between rounded-xl border border-borderSubtle bg-nested px-4 py-3">
+                  <span class="text-base font-bold text-limeAccent">340 g</span>
+                  <span class="text-xs font-medium text-muted">+45g pre-lift</span>
+                </div>
+              </div>
+              <div>
+                <p class="mb-1.5 text-xs font-semibold text-white">Creatine Saturation</p>
+                <div class="flex items-center justify-between rounded-xl border border-borderSubtle bg-nested px-4 py-3">
+                  <span class="text-base font-bold text-white">5g logged</span>
+                  <span class="text-xs font-bold text-limeAccent">12-day streak</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Session Cue Row -->
+            <div class="mt-4 rounded-xl border border-borderSubtle bg-nested p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-muted">Upcoming Routine</span>
+                <span class="rounded-lg bg-oliveActive px-2.5 py-1 text-[11px] font-bold text-limeAccent">T−2h Fuel Cue · 16:00</span>
+              </div>
+              <p class="mt-1.5 text-sm font-bold text-white">Upper Hypertrophy · 20 working sets</p>
+              <p class="mt-1 text-xs text-mutedLight">Add +45g fast carbs and 500ml water before heading in.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Core Value / What It's Actually Useful For -->
+    <section id="features" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="max-w-2xl">
+        <div class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] text-limeAccent">
+          <span class="inline-block h-[2px] w-5 bg-limeAccent"></span>
+          Why Refuel
+        </div>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Built for what Hevy lifters actually need.
+        </h2>
+        <p class="mt-3 text-base text-mutedLight">
+          Static calorie calculators ignore your training volume. Refuel reads your actual sessions so every target, reminder, and insight stays tied to your gym work.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Feature 1 -->
+        <div class="rounded-2xl border border-borderSubtle bg-surface p-6 transition hover:border-limeAccent/40 hover:bg-surfaceHover">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-oliveActive text-limeAccent">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-white">Dynamic Training Load Targets</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Replaces static activity multipliers. Heavy days automatically raise carb and calorie targets based on real sets, reps, and session load.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="rounded-2xl border border-borderSubtle bg-surface p-6 transition hover:border-limeAccent/40 hover:bg-surfaceHover">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-oliveActive text-limeAccent">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-white">Pre- &amp; Post-Session Fuel Timing</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Infers your usual training window from past Hevy start times to deliver timely T−2h pre-lift and T+30m recovery reminders.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="rounded-2xl border border-borderSubtle bg-surface p-6 transition hover:border-limeAccent/40 hover:bg-surfaceHover">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-oliveActive text-limeAccent">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-white">Fast Cumulative Meal Logging</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Log meals quickly using voice/text input, saved meal presets, and Open Food Facts lookups—zero spreadsheet friction.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="rounded-2xl border border-borderSubtle bg-surface p-6 transition hover:border-limeAccent/40 hover:bg-surfaceHover">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-oliveActive text-limeAccent">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5l-4.5 7.5A3 3 0 008.1 20h7.8a3 3 0 002.6-4.5L14 8V3" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-white">2-Week Creatine Saturation Tracking</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Track daily 5g streaks alongside your bodyweight trend so intracellular water shifts aren’t mistaken for fat gain.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works & Read-Only Privacy -->
+    <section id="how-it-works" class="border-y border-borderSubtle bg-surface/40">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] text-limeAccent">
+            <span class="inline-block h-[2px] w-5 bg-limeAccent"></span>
+            How It Works
+          </div>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Three steps. Zero extra gym admin.
+          </h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div class="rounded-2xl border border-borderSubtle bg-surface p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-oliveActive text-sm font-extrabold text-limeAccent">1</span>
+            <h3 class="mt-4 text-lg font-bold text-white">Connect Hevy</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Sign in with read-only Hevy OAuth. Refuel syncs your profile, routines, workouts, and dated weigh-ins automatically.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-borderSubtle bg-surface p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-oliveActive text-sm font-extrabold text-limeAccent">2</span>
+            <h3 class="mt-4 text-lg font-bold text-white">Train as Usual</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Keep logging sets and reps in Hevy. Refuel calculates your daily load, training window, and rolling 2–4 week trends in the background.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-borderSubtle bg-surface p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-oliveActive text-sm font-extrabold text-limeAccent">3</span>
+            <h3 class="mt-4 text-lg font-bold text-white">Refuel Smarter</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Act on plain-English calorie targets, pre/post-workout fuel cues, and honest performance-vs-bodyweight insights.
+            </p>
+          </div>
+        </div>
+
+        <!-- Slate-Blue Read-Only Privacy Callout -->
+        <div class="mt-8 flex flex-col gap-3 rounded-2xl border border-slateBorder bg-slateBg px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-start gap-3">
+            <svg class="mt-0.5 h-5 w-5 shrink-0 text-slateText" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 1.657-1.343 3-3 3S6 12.657 6 11V7a6 6 0 1112 0v4c0 1.657-1.343 3-3 3s-3-1.343-3-3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 11h14v9a2 2 0 01-2 2H7a2 2 0 01-2-2v-9z" />
+            </svg>
+            <p class="text-sm leading-relaxed text-slateText">
+              <strong class="text-white">Read-only by design:</strong> Refuel never writes to, edits, or deletes your Hevy data. OAuth tokens stay strictly server-side, and your meal logs and goals live in separate nutrition storage.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Fuel vs. Performance Insight Demo -->
+    <section id="insights" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] text-limeAccent">
+            <span class="inline-block h-[2px] w-5 bg-limeAccent"></span>
+            Interactive Insight Demo
+          </div>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Honest about what your data can—and can’t—say.
+          </h2>
+          <p class="mt-3 text-base text-mutedLight">
+            Switch between states to see how Refuel enforces a minimum 14–28 day window before drawing conclusions.
+          </p>
+        </div>
+
+        <!-- Toggle Styled Like '#1F2414' Active Nav Pill -->
+        <div class="inline-flex self-start rounded-xl border border-borderSubtle bg-surface p-1">
+          <button
+            id="btn-enough"
+            type="button"
+            class="rounded-lg bg-oliveActive px-3.5 py-2 text-xs font-bold text-limeAccent transition"
+          >
+            Enough Data (28 days)
+          </button>
+          <button
+            id="btn-collecting"
+            type="button"
+            class="rounded-lg px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-white"
+          >
+            Collecting Data (&lt;14 days)
+          </button>
+        </div>
+      </div>
+
+      <!-- Insight Demo Card -->
+      <div class="mt-10 rounded-3xl border border-borderSubtle bg-surface p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-borderSubtle pb-5">
+          <div>
+            <h3 class="text-xl font-bold text-white">Fuel vs. Performance</h3>
+            <p class="mt-1 text-sm text-muted">Rolling training volume compared against dated bodyweight entries</p>
+          </div>
+          <span id="window-badge" class="rounded-lg border border-slateBorder bg-slateBg px-3 py-1.5 text-xs font-semibold text-slateText">
+            28-day window · High confidence
+          </span>
+        </div>
+
+        <!-- Two Metric / Bar Visualization Columns -->
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Training Volume (Lime #D1F956) -->
+          <div class="rounded-2xl border border-borderSubtle bg-nested p-5">
+            <div class="flex items-baseline justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-muted">Training Volume</p>
+              <span id="vol-stat" class="text-xl font-extrabold text-limeAccent">+4.8%</span>
+            </div>
+            <div class="mt-5 flex h-24 items-end gap-2">
+              <div class="w-full rounded-t-md bg-limeAccent/45 transition-all duration-300" style="height: 55%"></div>
+              <div class="w-full rounded-t-md bg-limeAccent/60 transition-all duration-300" style="height: 62%"></div>
+              <div class="w-full rounded-t-md bg-limeAccent/70 transition-all duration-300" style="height: 58%"></div>
+              <div class="w-full rounded-t-md bg-limeAccent/80 transition-all duration-300" style="height: 76%"></div>
+              <div class="w-full rounded-t-md bg-limeAccent/90 transition-all duration-300" style="height: 84%"></div>
+              <div class="w-full rounded-t-md bg-limeAccent transition-all duration-300" style="height: 92%"></div>
+            </div>
+            <div class="mt-2 flex justify-between text-[11px] text-muted">
+              <span>Week 1</span><span>Week 4</span>
+            </div>
+          </div>
+
+          <!-- Bodyweight Trend (Slate Blue #89B4FA) -->
+          <div class="rounded-2xl border border-borderSubtle bg-nested p-5">
+            <div class="flex items-baseline justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-muted">Bodyweight Trend</p>
+              <span id="bw-stat" class="text-xl font-extrabold text-slateText">−0.3%/wk</span>
+            </div>
+
+            <!-- Enough Data Bars -->
+            <div id="bw-bars-enough" class="mt-5 flex h-24 items-end gap-2">
+              <div class="w-full rounded-t-md bg-slateText/90" style="height: 80%"></div>
+              <div class="w-full rounded-t-md bg-slateText/80" style="height: 76%"></div>
+              <div class="w-full rounded-t-md bg-slateText/75" style="height: 74%"></div>
+              <div class="w-full rounded-t-md bg-slateText/70" style="height: 70%"></div>
+              <div class="w-full rounded-t-md bg-slateText/65" style="height: 68%"></div>
+              <div class="w-full rounded-t-md bg-slateText" style="height: 65%"></div>
+            </div>
+
+            <!-- Collecting Data Placeholder -->
+            <div id="bw-bars-collecting" class="hidden mt-5 flex h-24 flex-col items-center justify-center rounded-xl border border-dashed border-borderSubtle bg-surface/60 px-4 text-center">
+              <p class="text-sm font-bold text-white">1 / 2 weigh-ins logged</p>
+              <p class="mt-1 text-xs text-muted">Add one more weigh-in ≥7 days apart to unlock the trend.</p>
+            </div>
+
+            <div class="mt-2 flex justify-between text-[11px] text-muted">
+              <span id="bw-label-start">Dec 1</span><span id="bw-label-end">Dec 27</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Confidence Explanation -->
+        <div id="insight-explanation-enough" class="mt-6 rounded-2xl border border-limeAccent/25 bg-oliveActive p-4 sm:p-5">
+          <p class="text-sm font-bold text-limeAccent">Recovery looks steady &amp; well-fueled</p>
+          <p class="mt-1 text-sm leading-relaxed text-mutedLight">
+            Over the last 28 days, your training volume rose +4.8% while bodyweight drifted down slowly (−0.3%/wk). Keep protein at 165g and maintain your current pre-workout carb cue.
+          </p>
+        </div>
+
+        <div id="insight-explanation-collecting" class="hidden mt-6 rounded-2xl border border-slateBorder bg-slateBg p-4 sm:p-5">
+          <p class="text-sm font-bold text-white">Collecting honest baseline (&lt;14 days)</p>
+          <p class="mt-1 text-sm leading-relaxed text-slateText">
+            Daily scale swings are mostly water and glycogen. Refuel refuses to invent a fuel recommendation until you have at least 14 days and 2 spaced weigh-ins.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Download / Footer CTA -->
+    <section id="download" class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+      <div class="rounded-3xl border border-borderSubtle bg-surface px-6 py-14 text-center sm:px-12 sm:py-16">
+        <div class="mx-auto max-w-2xl">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full bg-oliveActive px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-limeAccent">
+            <span class="pulse-dot h-2 w-2 rounded-full bg-limeAccent"></span>
+            Live on Web &amp; Android
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Start fueling your real lifts today.
+          </h2>
+          <p class="mt-3 text-base text-mutedLight">
+            Open the web app instantly at <span class="text-white font-medium">refuelfront.vercel.app</span> or download Refuel for Hevy on the Google Play Store.
+          </p>
+
+          <div class="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+            <a
+              href="https://refuelfront.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-limeAccent px-6 py-3.5 text-sm font-bold text-obsidian transition hover:brightness-105 active:scale-[0.98] sm:w-auto"
+            >
+              Launch Web App
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <a
+              href="https://play.google.com/store"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-borderSubtle bg-nested px-6 py-3.5 text-sm font-semibold text-white transition hover:border-limeAccent/40 hover:bg-surfaceHover active:scale-[0.98] sm:w-auto"
+            >
+              <svg class="h-4 w-4 shrink-0 text-limeAccent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1zm12.4 13.2l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2L16.1 15.5l-.1.1zm.1-.1l-3.2-3.2-9.3 9.3c.3.4.9.4 1.6 0l10.9-6.1zm0-6.2L5.2 3.2c-.7-.4-1.3-.3-1.6 0l9.3 9.3 3.2-3.2z"/>
+              </svg>
+              Get it on Google Play
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-borderSubtle bg-obsidian">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-muted sm:flex-row sm:px-6">
+      <p>
+        <strong class="text-white">Refuel<span class="text-limeAccent">.</span></strong> for Hevy • Read-only nutrition companion
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="https://refuelfront.vercel.app/" target="_blank" rel="noopener noreferrer" class="transition hover:text-limeAccent">
+          Web App
+        </a>
+        <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="transition hover:text-limeAccent">
+          Google Play
+        </a>
+        <a href="#top" class="transition hover:text-white">
+          Back to top ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Toggle Logic -->
+  <script>
+    const btnEnough = document.getElementById('btn-enough');
+    const btnCollecting = document.getElementById('btn-collecting');
+    const windowBadge = document.getElementById('window-badge');
+    const bwStat = document.getElementById('bw-stat');
+    const bwBarsEnough = document.getElementById('bw-bars-enough');
+    const bwBarsCollecting = document.getElementById('bw-bars-collecting');
+    const expEnough = document.getElementById('insight-explanation-enough');
+    const expCollecting = document.getElementById('insight-explanation-collecting');
+
+    function setInsightState(isEnough) {
+      btnEnough.className = isEnough
+        ? 'rounded-lg bg-oliveActive px-3.5 py-2 text-xs font-bold text-limeAccent transition'
+        : 'rounded-lg px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-white';
+
+      btnCollecting.className = !isEnough
+        ? 'rounded-lg bg-oliveActive px-3.5 py-2 text-xs font-bold text-limeAccent transition'
+        : 'rounded-lg px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-white';
+
+      windowBadge.textContent = isEnough
+        ? '28-day window · High confidence'
+        : '<14-day window · Baseline collecting';
+
+      bwStat.textContent = isEnough ? '−0.3%/wk' : 'Waiting';
+      bwBarsEnough.classList.toggle('hidden', !isEnough);
+      bwBarsCollecting.classList.toggle('hidden', isEnough);
+      expEnough.classList.toggle('hidden', !isEnough);
+      expCollecting.classList.toggle('hidden', isEnough);
+    }
+
+    btnEnough.addEventListener('click', () => setInsightState(true));
+    btnCollecting.addEventListener('click', () => setInsightState(false));
+  </script>
+</body>
+</html>
