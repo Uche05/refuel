@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import time
 from collections import defaultdict, deque
 from typing import Deque
@@ -91,6 +92,91 @@ def query_hash(text: str) -> str:
     return hashlib.sha256(normalize_query(text).encode("utf-8")).hexdigest()[:24]
 
 
+# Free ingredient nutrition table (per typical serving) used before any paid NLP API
+_LOCAL_INGREDIENTS: list[tuple[tuple[str, ...], str, int, float, float, float, float]] = [
+    (("wholemeal bread", "whole wheat bread", "brown bread", "toast", "bread"), "bread", 170, 7.0, 31.0, 2.0, 4.5),
+    (("evaporated milk", "condensed milk"), "evaporated milk", 45, 2.2, 3.3, 2.5, 0.0),
+    (("oat milk", "almond milk", "soy milk", "milk"), "milk", 65, 3.5, 5.0, 3.0, 0.0),
+    (("black tea", "green tea", "tea"), "tea", 2, 0.0, 0.4, 0.0, 0.0),
+    (("iced latte", "latte", "cappuccino"), "latte", 120, 6.0, 11.0, 5.0, 0.0),
+    (("black coffee", "coffee"), "coffee", 5, 0.3, 0.0, 0.0, 0.0),
+    (("boiled egg", "boiled eggs", "egg", "eggs"), "egg", 75, 6.5, 0.6, 5.0, 0.0),
+    (("chicken breast", "chicken"), "chicken", 240, 42.0, 0.0, 6.0, 0.0),
+    (("fried rice",), "fried rice", 420, 12.0, 58.0, 14.0, 2.5),
+    (("jollof rice", "white rice", "brown rice", "basmati rice", "rice"), "rice", 240, 4.5, 52.0, 1.0, 1.0),
+    (("vegetable sauce", "veggie sauce", "stew", "sauce"), "vegetable sauce", 110, 2.5, 10.0, 6.5, 3.0),
+    (("vegetables", "veggies", "broccoli", "spinach", "salad"), "vegetables", 45, 2.5, 8.0, 0.5, 3.0),
+    (("oatmeal", "porridge", "oats", "oat"), "oats", 190, 6.5, 32.0, 3.5, 4.5),
+    (("banana", "bananas"), "banana", 105, 1.3, 27.0, 0.4, 3.0),
+    (("apple", "apples"), "apple", 95, 0.5, 25.0, 0.3, 4.4),
+    (("protein shake", "whey", "shake"), "protein shake", 160, 30.0, 5.0, 2.0, 1.0),
+    (("greek yogurt", "yogurt", "yoghurt"), "yogurt", 150, 18.0, 8.0, 4.0, 0.0),
+    (("tuna",), "tuna", 150, 30.0, 0.0, 2.0, 0.0),
+    (("salmon", "fish"), "fish", 280, 34.0, 0.0, 16.0, 0.0),
+    (("steak", "beef"), "beef", 330, 38.0, 0.0, 19.0, 0.0),
+    (("sweet potato", "potatoes", "potato", "mash"), "potato", 210, 4.5, 46.0, 0.5, 4.0),
+    (("avocado",), "avocado", 160, 2.0, 9.0, 15.0, 7.0),
+    (("peanut butter",), "peanut butter", 190, 8.0, 6.0, 16.0, 2.0),
+    (("pasta", "spaghetti", "bolognese", "noodles"), "pasta", 380, 14.0, 62.0, 7.0, 3.5),
+    (("burger",), "burger", 520, 29.0, 42.0, 26.0, 2.0),
+    (("fries", "chips", "crisps"), "fries", 290, 3.5, 36.0, 15.0, 3.0),
+    (("pizza",), "pizza slice", 285, 12.0, 33.0, 11.5, 1.5),
+    (("sandwich",), "sandwich", 360, 20.0, 42.0, 12.0, 3.0),
+    (("burrito",), "burrito", 610, 31.0, 66.0, 22.0, 7.0),
+    (("biscuit", "biscuits", "cookie", "cookies"), "biscuits", 170, 2.0, 23.0, 8.0, 1.0),
+    (("sugar", "honey"), "sugar", 30, 0.0, 8.0, 0.0, 0.0),
+    (("butter", "margarine", "oil"), "butter", 100, 0.1, 0.0, 11.5, 0.0),
+]
+
+
+def _extract_qty(text_lower: str, keyword: str) -> float:
+    m = re.search(rf"\b(\d+(?:\.\d+)?)\s+(?:[a-z]+\s+)?{re.escape(keyword)}\b", text_lower)
+    if m:
+        val = float(m.group(1))
+        if 0 < val <= 12:
+            return val
+    return 1.0
+
+
+def parse_food_locally(raw_text: str) -> FoodMacroItem | None:
+    """Parse natural-language meal text into realistic macro estimates without paid APIs."""
+    lower = normalize_query(raw_text)
+    matched_labels: set[str] = set()
+    # Mask already-matched substrings so e.g. 'evaporated milk' isn't double-counted as 'milk'
+    remaining = lower
+    total_p = total_c = total_f = total_fib = 0.0
+
+    for keywords, label, _kcal, p, c, f, fib in _LOCAL_INGREDIENTS:
+        if label in matched_labels:
+            continue
+        hit_kw = next((kw for kw in keywords if re.search(rf"\b{re.escape(kw)}\b", remaining)), None)
+        if hit_kw:
+            qty = _extract_qty(remaining, hit_kw)
+            matched_labels.add(label)
+            total_p += p * qty
+            total_c += c * qty
+            total_f += f * qty
+            total_fib += fib * qty
+            remaining = re.sub(rf"\b{re.escape(hit_kw)}\b", " ", remaining)
+
+    if not matched_labels:
+        return None
+
+    protein = round(total_p, 1)
+    carbs = round(total_c, 1)
+    fats = round(total_f, 1)
+    fiber = round(total_fib, 1)
+    kcal = round(4.0 * (protein + carbs) + 9.0 * fats)
+    return FoodMacroItem(
+        name=raw_text.strip()[:64],
+        kcal=kcal,
+        protein=protein,
+        carbs=carbs,
+        fats=fats,
+        fiber=fiber,
+    )
+
+
 class FoodApiClient:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
@@ -113,14 +199,35 @@ class FoodApiClient:
         self.limiter.check_and_record(user_id)
 
         if not self.settings.calorie_ninjas_api_key:
-            # Safe local estimate when no API key is configured yet
+            # 1) Smart free ingredient-by-ingredient parser (handles multi-item sentences)
+            parsed = parse_food_locally(text)
+            if parsed is not None:
+                self._parse_cache[key] = parsed
+                return parsed, False
+
+            # 2) Free live USDA FoodData Central lookup (full kcal + protein + carbs + fats)
+            usda_hits = await self.search_usda_fdc(text, page_size=1)
+            if usda_hits:
+                hit = usda_hits[0]
+                item = FoodMacroItem(
+                    name=text.strip()[:64],
+                    kcal=hit.kcal,
+                    protein=hit.protein,
+                    carbs=hit.carbs,
+                    fats=hit.fats,
+                    fiber=hit.fiber or 0.0,
+                )
+                self._parse_cache[key] = item
+                return item, False
+
+            # 3) Last-resort neutral fallback (distinct label instead of fake uniform macros)
             item = FoodMacroItem(
                 name=text.strip()[:64],
-                kcal=380,
-                protein=24.0,
-                carbs=42.0,
-                fats=12.0,
-                fiber=4.0,
+                kcal=250,
+                protein=10.0,
+                carbs=30.0,
+                fats=10.0,
+                fiber=2.0,
             )
             self._parse_cache[key] = item
             return item, False

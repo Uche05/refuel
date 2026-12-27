@@ -367,13 +367,13 @@ export function LogFoodDialog({
 
               {/* Compact Logged Today List */}
               <div className="pt-2">
-                <div className="mb-2 flex items-center justify-between">
+                <div className="mb-2 flex items-center justify-between gap-2">
                   <h3 className="text-xs font-bold tracking-wider text-[#a5a9b5] uppercase">
                     Logged Today ({foodLogs.length})
                   </h3>
                   {foodLogs.length > 0 && (
-                    <span className="text-xs text-[#a5a9b5] tabular-nums">
-                      Tap trash to undo
+                    <span className="shrink-0 text-xs text-[#a5a9b5] tabular-nums">
+                      Trash to undo
                     </span>
                   )}
                 </div>
